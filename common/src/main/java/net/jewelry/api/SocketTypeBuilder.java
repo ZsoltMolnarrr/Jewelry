@@ -60,7 +60,7 @@ public class SocketTypeBuilder {
 
     // MARK: Appearance — `empty` and `fill` take the same two properties
 
-    /// Frame glyph while empty: a character your resource pack maps to a 9×9 bitmap in `font/default.json`.
+    /// Frame glyph while empty: a character your resource pack maps to a 9×9 bitmap in `assets/jewelry/font/socket.json`.
     public SocketTypeBuilder emptyIcon(String glyph) {
         this.emptyIcon = Optional.of(glyph);
         return this;

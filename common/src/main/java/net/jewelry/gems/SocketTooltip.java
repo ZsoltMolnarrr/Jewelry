@@ -4,9 +4,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.screen.ScreenTexts;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.text.MutableText;
+import net.minecraft.text.StyleSpriteSource;
 import net.minecraft.text.Text;
 import net.minecraft.text.TextColor;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Identifier;
 
 import java.util.function.Consumer;
 
@@ -17,10 +20,14 @@ import java.util.function.Consumer;
 ///
 /// Duo-tone icon from single-colour font glyphs: the FRAME glyph styled gray, then a BACKSPACE (a `space`
 /// provider glyph with a negative advance) that walks the cursor back over it, then the GEM glyph styled
-/// with the cut's colour, drawn in the same spot. All registered in `assets/minecraft/font/default.json`;
-/// the bitmaps are white so the text colour tints them.
+/// with the cut's colour, drawn in the same spot. The bitmaps are white so the text colour tints them.
+///
+/// The glyphs live in Jewelry's own font, `assets/jewelry/font/socket.json`, not in `minecraft:default`: resource
+/// packs that fill the private-use area of the default font (emoji packs) would otherwise replace them. The font
+/// ends with a `reference` to `minecraft:default`, so socket type icons mapped in the default font still render.
 public class SocketTooltip {
-    /// Plane-15 private-use characters (U+F0100..F0102), far from the ranges other mods commonly claim.
+    public static final Identifier FONT = Identifier.of("jewelry", "socket");
+    /// Plane-15 private-use characters (U+F0100..F0102); safe from collisions because they sit in our own font.
     public static final String FRAME_GLYPH = "\uDB80\uDD00";
     public static final String GEM_GLYPH = "\uDB80\uDD01";
     public static final String BACKSPACE = "\uDB80\uDD02";
@@ -46,8 +53,9 @@ public class SocketTooltip {
                     var look = type.fill().orElse(SocketType.Appearance.GENERIC);
                     var frame = look.icon().orElse(FRAME_GLYPH);
                     var frameColor = look.color().orElse(TextColor.fromFormatting(Formatting.GRAY));
-                    lines.accept(Text.literal(frame).styled(style -> style.withColor(frameColor))
-                            .append(Text.literal(BACKSPACE + GEM_GLYPH).styled(style -> style.withColor(cut.color())))
+                    lines.accept(Text.empty().styled(style -> style.withColor(frameColor))
+                            .append(glyphs(frame))
+                            .append(glyphs(BACKSPACE + GEM_GLYPH).styled(style -> style.withColor(cut.color())))
                             .append(Text.literal(" "))
                             .append(cut.bonus().description()));
                 } else {
@@ -55,9 +63,17 @@ public class SocketTooltip {
                     var frame = look.icon().orElse(FRAME_GLYPH);
                     var lineColor = look.color().orElse(TextColor.fromFormatting(Formatting.DARK_GRAY));
                     var title = type.title().map(Text::copy).orElseGet(() -> Text.translatable("item.jewelry.socket.empty"));
-                    lines.accept(Text.literal(frame + " ").append(title).styled(style -> style.withColor(lineColor)));
+                    lines.accept(Text.empty().styled(style -> style.withColor(lineColor))
+                            .append(glyphs(frame))
+                            .append(Text.literal(" "))
+                            .append(title));
                 }
             }
         });
+    }
+
+    /// Icon text in Jewelry's socket font; siblings appended after it keep the default font.
+    private static MutableText glyphs(String text) {
+        return Text.literal(text).styled(style -> style.withFont(new StyleSpriteSource.Font(FONT)));
     }
 }
