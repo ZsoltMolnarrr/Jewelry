@@ -20,7 +20,7 @@ import net.minecraft.tags.TagKey;
 public record SocketType(Optional<Component> title, Optional<Appearance> empty, Optional<Appearance> fill,
                          Optional<TagKey<GemCut>> accepts) {
     /// How a socket is drawn in one state; the same structure for `empty` and `fill`.
-    /// - `icon`: the socket frame glyph (a character a resource pack maps to a bitmap in the font; 9×9 like
+    /// - `icon`: the socket frame glyph (a character a resource pack maps to a bitmap in the `jewelry:socket` font; 9×9 like
     ///   Jewelry's, so the gem drawn over a filled socket lines up). Absent → Jewelry's frame.
     /// - `color`: `empty` → colour of the whole empty-socket line; `fill` → colour of the frame (the gem is
     ///   tinted by its cut, the bonus text stays vanilla blue). Absent → dark gray / gray.
