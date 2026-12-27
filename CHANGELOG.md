@@ -1,3 +1,8 @@
+# 2.5.2
+
+- Fixed socket icons being replaced by resource packs that add glyphs to the default font (e.g. Pixel Twemoji)
+- Socket icons now use their own font, `jewelry:socket`; custom socket type icons should be mapped there (the default font still works as a fallback)
+
 # 2.5.1
 
 **Gems and sockets**
