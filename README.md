@@ -227,8 +227,11 @@ jewelry:sockets=[ {}, {"type": "jewelry:mounted"}, {"type": "witcher:sign"} ]
 | `empty` | Appearance while empty: `icon` and `color`, both optional. The colour applies to the whole line. Absent → Jewelry's frame, dark gray. |
 | `fill` | Appearance while holding a gem: the same two fields. The colour applies to the frame only; the gem is tinted by its cut and the bonus text stays vanilla blue. Absent → Jewelry's frame, gray. |
 
-An `icon` is a character your resource pack maps to a bitmap in `assets/minecraft/font/default.json`. Keep it
-9×9 like Jewelry's so the gem drawn over a filled socket lines up.
+An `icon` is a character your resource pack maps to a bitmap in Jewelry's socket font,
+`assets/jewelry/font/socket.json`. Font files merge across packs, so ship only your own providers there. Keep it
+9×9 like Jewelry's so the gem drawn over a filled socket lines up. Jewelry claims U+F0100–U+F0102 in that font.
+The socket font falls back to `minecraft:default`, so icons mapped there work too, but emoji packs that fill the
+default font's private-use area can override them.
 
 ### Keeping your gems out of standard sockets
 

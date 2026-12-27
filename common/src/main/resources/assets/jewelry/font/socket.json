@@ -17,6 +17,10 @@
     {
       "type": "space",
       "advances": { "\uDB80\uDD02": -10 }
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
     }
   ]
 }
